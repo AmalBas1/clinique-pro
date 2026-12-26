@@ -4,12 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.example.cliniquepro.dto.MessageDTO;
 import org.example.cliniquepro.dto.NotificationDTO;
 import org.example.cliniquepro.entity.Message;
-import org.example.cliniquepro.entity.Notification;
 import org.example.cliniquepro.entity.RendezVous;
 import org.example.cliniquepro.enums.TypeNotification;
 import org.example.cliniquepro.mapper.MessageMapper;
 import org.example.cliniquepro.repository.MessageRepository;
-import org.example.cliniquepro.repository.NotificationRepository;
 import org.example.cliniquepro.repository.RendezVousRepository;
 import org.example.cliniquepro.service.MessageService;
 import org.example.cliniquepro.service.NotificationService;
@@ -30,7 +28,6 @@ public class MessageServiceImpl implements MessageService {
 
     private final MessageRepository messageRepository;
     private final RendezVousRepository rendezVousRepository;
-    private final NotificationRepository notificationRepository;
     private final MessageMapper messageMapper;
     private final SimpMessagingTemplate messagingTemplate;
     private final NotificationService notificationService;
@@ -44,6 +41,7 @@ public class MessageServiceImpl implements MessageService {
                 .orElseThrow(() -> new RuntimeException("Rendez-vous non trouve avec l'ID : " + messageDTO.getRendezVousId()));
 
         Message message = messageMapper.toEntity(messageDTO);
+        message.setRendezVous(rendezVous);
         if (message.getDateEnvoi() == null) {
             message.setDateEnvoi(LocalDateTime.now());
         }
@@ -59,12 +57,7 @@ public class MessageServiceImpl implements MessageService {
         notificationDTO.setRendezVousId(rendezVous.getId());
         notificationDTO.setContenu("Vous avez recu un nouveau message concernant votre rendez-vous : " + savedMessage.getContenu());
         try {
-            NotificationDTO savedNotificationDTO = notificationService.creerNotification(notificationDTO);
-            Notification notification = notificationRepository.findById(savedNotificationDTO.getId())
-                    .orElseThrow(() -> new RuntimeException("Notification creee introuvable."));
-            savedMessage.setNotification(notification);
-            messageRepository.save(savedMessage);
-            responseDTO.setNotificationId(notification.getId());
+            notificationService.creerNotification(notificationDTO);
         } catch (Exception e) {
             System.err.println("Erreur notification message : " + e.getMessage());
         }
@@ -84,7 +77,7 @@ public class MessageServiceImpl implements MessageService {
     @Transactional(readOnly = true)
     public Page<MessageDTO> recupererMessagesParRendezVous(Long rendezVousId, int page, int size, String sort) {
         Pageable pageable = PageRequest.of(page, size, Sort.Direction.fromString(sort), "id");
-        Page<Message> messages = messageRepository.findByNotification_RendezVousId(rendezVousId, pageable);
+        Page<Message> messages = messageRepository.findByRendezVous_Id(rendezVousId, pageable);
         return messages.map(messageMapper::toDTO);
     }
 
@@ -98,12 +91,12 @@ public class MessageServiceImpl implements MessageService {
 
     @Override
     public long compterMessagesParPatient(Long patientId) {
-        return messageRepository.countByNotification_RendezVous_PatientId(patientId);
+        return messageRepository.countByRendezVous_Patient_Id(patientId);
     }
 
     @Override
     public long compterMessagesParMedecin(Long medecinId) {
-        return messageRepository.countByNotification_RendezVous_MedecinId(medecinId);
+        return messageRepository.countByRendezVous_Medecin_Id(medecinId);
     }
     @Override
     public long countMessages() {

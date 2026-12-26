@@ -164,7 +164,7 @@ class RendezVousServiceImplTest {
         notificationRepository.save(notification);
         Message message = new Message();
         message.setContenu("Discussion a supprimer");
-        message.setNotification(notification);
+        message.setRendezVous(rdv);
         messageRepository.save(message);
 
         RendezVous autreRdv = rendezVousRepository.save(new RendezVous());
@@ -172,7 +172,7 @@ class RendezVousServiceImplTest {
         autreNotification.setRendezVous(autreRdv);
         notificationRepository.save(autreNotification);
         Message autreMessage = new Message();
-        autreMessage.setNotification(autreNotification);
+        autreMessage.setRendezVous(autreRdv);
         messageRepository.saveAndFlush(autreMessage);
         entityManager.clear();
 

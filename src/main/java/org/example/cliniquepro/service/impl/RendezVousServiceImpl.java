@@ -107,8 +107,9 @@ public class RendezVousServiceImpl implements RendezVousService {
         if (!rendezVousRepository.existsById(id)) {
             throw new RuntimeException("Rendez-vous non trouvé avec l'ID : " + id);
         }
-        messageRepository.deleteByNotification_RendezVousId(id);
+        messageRepository.deleteByRendezVous_Id(id);
         notificationRepository.deleteByRendezVousId(id);
+        rendezVousRepository.deleteById(id);
     }
     @Override
     public RendezVousDTO changerStatutRendezVous(Long id, StatutRendezVous nouveauStatut) {

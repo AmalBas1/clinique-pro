@@ -22,7 +22,7 @@ public class Message {
 
     private String expediteurRole;
 
-    @OneToOne
-    @JoinColumn(name = "notification_id", unique = true)
-    private Notification notification;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "rendez_vous_id", nullable = false)
+    private RendezVous rendezVous;
 }

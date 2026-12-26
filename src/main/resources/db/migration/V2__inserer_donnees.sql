@@ -6,13 +6,13 @@ INSERT INTO users (id, email, password, nom, prenom, role) VALUES
 (5, 'patient2@gmail.com', '$2a$10$X...dummyhash', 'Martin', 'Sophie', 'PATIENT');
 
 
-INSERT INTO medecins (id, nom, prenom, telephone, specialite, disponible, user_id) VALUES
-(1, 'House', 'Gregory', '0611223344', 'Cardiologie', TRUE, 2),
-(2, 'Grey', 'Meredith', '0699887766', 'Généraliste', TRUE, 3);
+INSERT INTO medecins (id, telephone, specialite, disponible, user_id) VALUES
+(1, '0611223344', 'Cardiologie', TRUE, 2),
+(2, '0699887766', 'Généraliste', TRUE, 3);
 
-INSERT INTO patients (id, nom, prenom, telephone, adresse, date_naissance, user_id) VALUES
-(1, 'Dupont', 'Jean', '0600112233', '12 Rue de Paris, Casablanca', '1985-05-12', 4),
-(2, 'Martin', 'Sophie', '0655443322', '45 Avenue Mohammed V, Rabat', '1992-09-28', 5);
+INSERT INTO patients (id, telephone, adresse, date_naissance, user_id) VALUES
+(1, '0600112233', '12 Rue de Paris, Casablanca', '1985-05-12', 4),
+(2, '0655443322', '45 Avenue Mohammed V, Rabat', '1992-09-28', 5);
 
 INSERT INTO rendezvous (id, date_rendez_vous, statut, patient_id, medecin_id) VALUES
 (1, '2026-10-10 10:00:00', 'CONFIRME', 1, 1),
