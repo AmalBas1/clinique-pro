@@ -119,7 +119,7 @@ class MessageServiceImplTest {
         RendezVous rendezVous = new RendezVous(null, LocalDateTime.of(2026, 2, 20, 10, 30), StatutRendezVous.CONFIRMED, patient, medecin);
         rendezVousRepository.save(rendezVous);
 
-        Message message = new Message(null, "Merci pour votre message", LocalDateTime.now(), "MEDECIN", creerNotification(rendezVous));
+        Message message = new Message(null, "Merci pour votre message", LocalDateTime.now(), "MEDECIN", rendezVous);
         messageRepository.save(message);
 
         MessageDTO resultat = messageService.recupererMessageParId(message.getId());
@@ -154,8 +154,8 @@ class MessageServiceImplTest {
         RendezVous rendezVous = new RendezVous(null, LocalDateTime.of(2026, 3, 5, 11, 15), StatutRendezVous.CONFIRMED, patient, medecin);
         rendezVousRepository.save(rendezVous);
 
-        Message message1 = new Message(null, "Premier message", LocalDateTime.now(), "MEDECIN", creerNotification(rendezVous));
-        Message message2 = new Message(null, "Deuxième message", LocalDateTime.now(), "PATIENT", creerNotification(rendezVous));
+        Message message1 = new Message(null, "Premier message", LocalDateTime.now(), "MEDECIN", rendezVous);
+        Message message2 = new Message(null, "Deuxième message", LocalDateTime.now(), "PATIENT", rendezVous);
         messageRepository.save(message1);
         messageRepository.save(message2);
 

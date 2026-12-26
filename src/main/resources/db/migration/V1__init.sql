@@ -11,8 +11,6 @@ CREATE TABLE users (
 
 CREATE TABLE medecins (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
-  nom VARCHAR(100),
-  prenom VARCHAR(100),
   telephone VARCHAR(50),
   specialite VARCHAR(100),
   disponible BOOLEAN DEFAULT TRUE,
@@ -22,8 +20,6 @@ CREATE TABLE medecins (
 
 CREATE TABLE patients (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
-  nom VARCHAR(100),
-  prenom VARCHAR(100),
   telephone VARCHAR(50),
   adresse VARCHAR(255),
   date_naissance DATE,
@@ -46,7 +42,7 @@ CREATE TABLE messages (
   contenu TEXT,
   date_envoi DATETIME,
   expediteur_role VARCHAR(100),
-  rendez_vous_id BIGINT,
+  rendez_vous_id BIGINT NOT NULL,
   FOREIGN KEY (rendez_vous_id) REFERENCES rendezvous(id)
 ) ;
 

@@ -8,9 +8,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface MessageRepository extends JpaRepository<Message, Long> {
-    Page<Message> findByNotification_RendezVousId(Long rendezVousId, Pageable pageable);
-    void deleteByNotification_RendezVousId(Long rendezVousId);
-    long countByNotification_RendezVous_PatientId(Long patientId);
-    long countByNotification_RendezVous_MedecinId(Long medecinId);
+    Page<Message> findByRendezVous_Id(Long rendezVousId, Pageable pageable);
+    void deleteByRendezVous_Id(Long rendezVousId);
+    long countByRendezVous_Patient_Id(Long patientId);
+    long countByRendezVous_Medecin_Id(Long medecinId);
 
 }
