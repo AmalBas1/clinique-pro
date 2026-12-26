@@ -109,6 +109,7 @@ public class RendezVousServiceImpl implements RendezVousService {
         }
         messageRepository.deleteByRendezVous_Id(id);
         notificationRepository.deleteByRendezVousId(id);
+        rendezVousRepository.deleteById(id);
     }
     @Override
     public RendezVousDTO changerStatutRendezVous(Long id, StatutRendezVous nouveauStatut) {
